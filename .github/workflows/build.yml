@@ -201,21 +201,8 @@ jobs:
                   root.addView(tv)
                   root.addView(sb)
               }
-                  private fun choice(root: LinearLayout, title: String, items: Array<String>, key: String, def: Int) {
-    root.addView(label(title))
-    val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL
-    val btns = ArrayList<Button>()
-    fun paint() { val sel = sp.getInt(key, def)
-        for ((i, b) in btns.withIndex()) {
-            b.setBackgroundColor(if (i == sel) Color.parseColor("#1E88E5") else Color.parseColor("#263238"))
-            b.setTextColor(Color.WHITE) } }
-    for ((i, t) in items.withIndex()) {
-        val b = Button(this); b.text = t; b.isAllCaps = false; b.textSize = 13f
-        b.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        b.setOnClickListener { sp.edit().putInt(key, i).apply(); paint() }
-        btns.add(b); row.addView(b) }
-    paint(); root.addView(row)
-}
+                  private fun choice(root: LinearLayout, title: String, items: Array<String>, key: String, def: Int) { root.addView(label(title)); val row = LinearLayout(this); row.orientation = LinearLayout.HORIZONTAL; val btns = ArrayList<Button>(); fun paint() { val sel = sp.getInt(key, def); for ((i, b) in btns.withIndex()) { b.setBackgroundColor(if (i == sel) Color.parseColor("#1E88E5") else Color.parseColor("#263238")); b.setTextColor(Color.WHITE) } }; for ((i, t) in items.withIndex()) { val b = Button(this); b.text = t; b.isAllCaps = false; b.textSize = 13f; b.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f); b.setOnClickListener { sp.edit().putInt(key, i).apply(); paint() }; btns.add(b); row.addView(b) }; paint(); root.addView(row) }
+    
               override fun onCreate(s: Bundle?) {
                   super.onCreate(s)
                   sp = getSharedPreferences("d", 0)
@@ -254,12 +241,7 @@ jobs:
                   root.addView(btn("Xem vùng quét (5 giây)") { previewBox() })
                   root.addView(label("Vị trí bản dịch"))
                   root.addView(spinner(arrayOf("Ngay trên vùng quét", "Đầu màn hình"), "pos"))
-                  root.addView(label("Hiển thị phụ đề"))
-choice(root, "Font chữ", arrayOf("Mặc định", "Không chân", "Có chân", "Đậm"), "font", 0)
-choice(root, "Màu chữ", arrayOf("Trắng", "Vàng", "Xanh nhạt"), "color", 2)
-choice(root, "Viền chữ đen", arrayOf("Tắt", "Bật"), "outline", 1)
-choice(root, "Nền sau chữ", arrayOf("Tắt", "Bật"), "bg", 0)
-choice(root, "Song ngữ", arrayOf("Tắt", "Bật"), "bilingual", 0)
+                  root.addView(label("Hiển thị phụ đề")); choice(root, "Font chữ", arrayOf("Mặc định", "Không chân", "Có chân", "Đậm"), "font", 0); choice(root, "Màu chữ", arrayOf("Trắng", "Vàng", "Xanh nhạt"), "color", 2); choice(root, "Viền chữ đen", arrayOf("Tắt", "Bật"), "outline", 1); choice(root, "Nền sau chữ", arrayOf("Tắt", "Bật"), "bg", 0); choice(root, "Song ngữ", arrayOf("Tắt", "Bật"), "bilingual", 0)
                   root.addView(label("Bước 4: Bắt đầu"))
                   root.addView(btn("▶ Bắt đầu dịch") { start() })
                   root.addView(btn("■ Dừng") {
